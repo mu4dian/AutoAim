@@ -1,0 +1,29 @@
+[project]
+name = "autoaim"
+version = "0.1.0"
+description = "RoboMaster radar vision auto-aim upper-computer program."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.9",
+    "pyserial>=3.5",
+    "pyyaml>=6.0",
+    "ultralytics>=8.3",
+]
+
+[project.scripts]
+autoaim = "autoaim.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,36 @@
+model:
+  path: "D:\\Project\\Python\\AutoAim\\train_drone_10k\\weights\\best.pt"
+  device: "cpu"
+  imgsz: 640
+  conf: 0.35
+  iou: 0.7
+
+camera:
+  backend: "auto"        # auto | hik | opencv
+  source: 0              # OpenCV camera index, video file, or image file
+  hik:
+    sdk_path: "D:\\Application\\MVS\\Development\\Samples\\Python"
+    device_index: 0
+    timeout_ms: 1000
+    fallback_to_opencv: true
+
+serial:
+  port: null             # COMx on Windows, /dev/ttyUSB0 on Linux
+  baudrate: 115200
+  timeout: 0.01
+
+control:
+  kp_yaw: 8.0
+  kp_pitch: 6.0
+  deadband_px: 8
+  max_yaw: 10.0
+  max_pitch: 8.0
+  invert_yaw: false
+  invert_pitch: false
+  aim_offset_x: 0
+  aim_offset_y: 0
+  lost_frames_to_cruise: 5
+
+runtime:
+  dry_run: false
+  show: false
